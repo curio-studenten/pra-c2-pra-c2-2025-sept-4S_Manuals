@@ -65,6 +65,15 @@ body {
     background-color: #f8fafc;
 }
 
+footer {
+width: 99%;
+text-align: center;
+background-color: #343a40;
+color: white;
+display: flex;
+justify-content: space-around;
+}
+
 [tabindex="-1"]:focus:not(:focus-visible) {
     outline: 0 !important;
 }
@@ -171,6 +180,22 @@ a:not([href]):not([class]) {
 a:not([href]):not([class]):hover {
     color: inherit;
     text-decoration: none;
+}
+
+/* Manual buttons */
+.manual-button {
+    padding: 15px 15px;
+    border: 1px solid black;
+    border-radius: 10px;
+    background-color: var(--info);
+    display: block;
+    color: var(--dark);
+    text-align: center;
+}
+
+.manual-button:hover {
+    background-color: var(--primary);
+    color: #000;
 }
 
 pre,
@@ -547,6 +572,42 @@ pre code {
     margin-left: auto;
 }
 
+.container{
+    margin: 0 auto;
+}
+
+.col-md-4{
+    background-color:#5a6f85;
+    color: white;
+}
+.col-md-4 a{
+    color: lightcyan;
+}
+
+.container{
+    margin: 0 auto;
+}
+
+.col-md-4{
+    background-color:#5a6f85;
+    color: white;
+}
+.col-md-4 a{
+    color: lightcyan;
+}
+
+.container{
+    margin: 0 auto;
+}
+
+.col-md-4{
+    background-color:#5a6f85;
+    color: white;
+}
+.col-md-4 a{
+    color: lightcyan;
+}
+
 @media (min-width: 576px) {
     .container-sm, .container {
         max-width: 540px;
@@ -572,6 +633,14 @@ pre code {
     flex-wrap: wrap;
     margin-right: -15px;
     margin-left: -15px;
+}
+
+.manuals-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+    width: 100%;
+    margin-bottom: 20px;
 }
 
 .no-gutters {
@@ -2094,6 +2163,8 @@ textarea.form-control {
 
 .form-group {
     margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
 }
 
 .form-text {
@@ -10024,4 +10095,28 @@ a.text-dark:hover, a.text-dark:focus {
     padding: 0 5px;
     color: #ccc;
     content: "/ ";
+}
+
+.error{
+    color: var(--red)
+}
+
+input[type=submit]{
+    background-color: var(--info);
+    border-color: hsl(from var(--info) h s calc(l - 5));
+    color: var(--white);
+    border-style: solid;
+    font-weight: bold;
+    padding: 5px 20px;
+    margin: 0 0 10px 0;
+}
+
+.manuals-ranking{
+    width: 50%;
+    margin-bottom: 3vh;
+}
+
+.manual-ranked{
+    display: flex;
+    justify-content: space-between;
 }

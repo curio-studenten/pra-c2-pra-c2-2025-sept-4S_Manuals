@@ -28,16 +28,19 @@ Productcat:		/category/12/Computers/
 use App\Models\Brand;
 use App\Http\Controllers\RedirectController;
 use App\Http\Controllers\BrandController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\TypeController;
 use App\Http\Controllers\ManualController;
 use App\Http\Controllers\ProductCategoryController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\ViewCounterController;
 
 // Homepage
 Route::get('/', function () {
     $brands = Brand::all()->sortBy('name');
-    return view('pages.homepage', compact('brands'));
+    $suggestedBrand = Brand::inRandomOrder()->first();
+    return view('pages.homepage', compact('brands'))->with("suggestedBrand", $suggestedBrand);
 })->name('home');
 
 Route::get('/manual/{language}/{brand_slug}/', [RedirectController::class, 'brand']);
@@ -54,5 +57,12 @@ Route::get('/{brand_id}/{brand_slug}/', [BrandController::class, 'show']);
 // Detail page for a manual
 Route::get('/{brand_id}/{brand_slug}/{manual_id}/', [ManualController::class, 'show']);
 
+// View counter adder
+Route::post('/addView/{id}', [ViewCounterController::class, 'index'])->name('addView');
+
 // Generate sitemaps
 Route::get('/generateSitemap/', [SitemapController::class, 'generate']);
+
+Route::get('/contact', [ContactController::class, "index"])->name("contact.index");
+
+Route::post('/contact', [ContactController::class, "send"])->name("contact.send");
