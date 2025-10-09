@@ -32,12 +32,11 @@
                 {{ $breadcrumb ?? '' }}
             </ul>
 
-        </div>
 
-        <div class="row">
-            <x-footer/>
-        </div>
 
+            <x-footer :name="'Thomas'"/>
+
+    </div>
     </div>
 
 

@@ -20,7 +20,6 @@ return new class extends Migration
             $table->string('filename')->nullable();
             $table->string('downloadedServer')->nullable();
             $table->timestamps();
-
             $table->foreign('brand_id')->references('id')->on('brands');
         });
     }

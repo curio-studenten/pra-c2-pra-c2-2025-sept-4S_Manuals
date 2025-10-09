@@ -8,7 +8,7 @@ use App\Models\Manual;
 
 class ManualController extends Controller
 {
-    public function show($brand_id, $brand_slug, $manual_id )
+    public function show($brand_id, $brand_slug, $manual_id)
     {
         $brand = Brand::findOrFail($brand_id);
         $manual = Manual::findOrFail($manual_id);
@@ -17,5 +17,14 @@ class ManualController extends Controller
             "manual" => $manual,
             "brand" => $brand,
         ]);
+    }
+
+    public function redirect($manual_id)
+    {
+        $manual = Manual::findOrFail($manual_id);
+        $manual->increment('counter');
+        $manual->save();
+
+        return redirect()->to($manual->url);
     }
 }
