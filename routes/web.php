@@ -33,11 +33,13 @@ use App\Http\Controllers\ManualController;
 use App\Http\Controllers\ProductCategoryController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\LocaleController;
-
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\CategoryController;
 // Homepage
 Route::get('/', function () {
     $brands = Brand::all()->sortBy('name');
-    return view('pages.homepage', compact('brands'));
+    $name = 'Freek';
+    return view('pages.homepage', compact('brands', 'name'));
 })->name('home');
 
 Route::get('/manual/{language}/{brand_slug}/', [RedirectController::class, 'brand']);
@@ -56,3 +58,11 @@ Route::get('/{brand_id}/{brand_slug}/{manual_id}/', [ManualController::class, 's
 
 // Generate sitemaps
 Route::get('/generateSitemap/', [SitemapController::class, 'generate']);
+
+// Contact page
+Route::get('/contact/', [ContactController::class, 'show'])->name('contact');
+Route::post('/contact/submit', [ContactController::class, 'submit'])->name('contact.submit');
+
+
+Route::get('/categories', [CategoryController::class, 'index'])
+    ->name('categories.index');
