@@ -11,47 +11,32 @@
             {{ __('misc.all_brands') }}
         </x-slot:title>
     </h1>
+    <div class="recommended">
+        <h3>{{ __('misc.suggested_brand') }}:</h3>
+        <a href="/{{ $suggestedBrand->id }}/{{ $suggestedBrand->getNameUrlEncodedAttribute() }}/">{{ $suggestedBrand->name }}</a>
+    </div><br>
 
-
-    <?php
-    $size = count($brands);
-    $columns = 3;
-    $chunk_size = ceil($size / $columns);
-    ?>
+    <div class="top10">
+        <h3>{{__('misc.popular_manuals') }}:</h3>
+        <ol>
+            @foreach ( $popularManuals as $manual )
+                 <li>{{ $brands->where('id', $manual->brand_id)->first()->name }} - {{ $manual->name }}</li>
+            @endforeach
+        </ol>
+    </div>
 
     <div class="container">
-        <!-- Example row of columns -->
-        <div class="row">
+        <div class="column">
+            <?php $letters = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"]; ?>
 
-            @foreach($brands->chunk($chunk_size) as $chunk)
-                <div class="col-md-4">
-
-                    <ul>
-                        @foreach($chunk as $brand)
-
-                            <?php
-                            $current_first_letter = strtoupper(substr($brand->name, 0, 1));
-
-                            if (!isset($header_first_letter) || (isset($header_first_letter) && $current_first_letter != $header_first_letter)) {
-                                echo '</ul>
-						<h2>' . $current_first_letter . '</h2>
-						<ul>';
-                            }
-                            $header_first_letter = $current_first_letter
-                            ?>
-
-                            <li>
-                                <a href="/{{ $brand->id }}/{{ $brand->getNameUrlEncodedAttribute() }}/">{{ $brand->name }}</a>
-                            </li>
-                        @endforeach
-                    </ul>
-
-                </div>
-                <?php
-                unset($header_first_letter);
-                ?>
-            @endforeach
-
+            <div class="row">
+                @foreach ($letters as $letter)
+                <h2><a href="{{ $letter }}">{{$letter}}</a></h2>
+                    @if ($letter != "Z")
+                    <h2>-</h2>
+                    @endif
+                @endforeach
+            </div>
         </div>
 
     </div>
